@@ -417,6 +417,20 @@ a:hover { color: #66e6ff; }
 .project-title a { color: inherit; }
 .project-title a:hover { color: var(--accent); }
 
+.project-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-radius: 10px;
+  background: var(--accent-grad);
+  color: #001a2e;
+  vertical-align: middle;
+  animation: titanx-pulse 3s ease-in-out infinite;
+}
+
 .project-stats {
   display: flex;
   gap: 10px;

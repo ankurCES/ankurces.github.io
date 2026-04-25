@@ -12,8 +12,19 @@ const LANG_COLORS = {
   Other: "#888888",
 };
 
-// CES highlighted projects — curated from CES-Ltd org
+// CES highlighted projects — curated from CES-Ltd org and the broader CES initiative
 const CES_PROJECTS = [
+  {
+    name: "Lumi",
+    desc: "Desktop AI coworker, optimised for Claude. Built-in Lumi Engine for local + cloud LLMs (Ollama, Gemini, OpenAI, Anthropic), bundled ComfyUI for image/video generation, and team-mode for long-running multi-agent tasks.",
+    language: "TypeScript",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/ankurCES/lumi-installer",
+    topics: ["ai-coworker", "desktop-app", "claude-code", "mcp", "multi-llm", "comfyui", "team-mode"],
+    featured: true,
+    badge: "NEW",
+  },
   {
     name: "TitanX",
     desc: "Enterprise AI Agent Orchestration Platform — Secure, Observable, Configurable. Multi-agent teams with IAM policies, n8n workflows, LangChain memory, LangSmith traces, NemoClaw security, OpenTelemetry, and 20+ LLM providers.",

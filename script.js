@@ -18,7 +18,10 @@ function projectCard(p, opts = {}) {
   return `
     <article class="project-card ${featured}" data-language="${escapeHtml(p.language)}" data-featured="${p.featured ? "1" : "0"}" data-name="${escapeHtml(p.name.toLowerCase())}" data-desc="${escapeHtml((p.desc || "").toLowerCase())}">
       <div class="project-header">
-        <h3 class="project-title"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a></h3>
+        <h3 class="project-title">
+          <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>
+          ${p.badge ? `<span class="project-badge">${escapeHtml(p.badge)}</span>` : ""}
+        </h3>
         <div class="project-stats">
           ${p.stars > 0 ? `<span title="Stars">★ ${p.stars}</span>` : ""}
           ${p.forks > 0 ? `<span title="Forks">⑂ ${p.forks}</span>` : ""}
@@ -39,7 +42,11 @@ function projectCard(p, opts = {}) {
 // ============ RENDER CES PROJECTS ============
 const cesGrid = document.getElementById("ces-projects-grid");
 cesGrid.innerHTML = CES_PROJECTS
-  .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.stars - a.stars)
+  .sort((a, b) =>
+    (b.badge ? 1 : 0) - (a.badge ? 1 : 0) ||
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+    b.stars - a.stars
+  )
   .map(p => projectCard(p, { featuredHighlight: true }))
   .join("");
 
